@@ -1,7 +1,9 @@
-package com.vortexstudios.backend.model;
+package com.vortexstudios.backend.entities;
 
 import java.util.Objects;
 
+import jakarta.persistence.Embeddable;
+@Embeddable
 public class MinimumRequirements {
     private String so;
     private String processor;

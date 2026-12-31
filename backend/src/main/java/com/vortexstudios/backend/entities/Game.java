@@ -1,9 +1,19 @@
-package com.vortexstudios.backend.model;
+package com.vortexstudios.backend.entities;
 
 import java.io.Serializable;
 import java.util.Date;
 
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+@Entity
+@Table(name="tb_game")
 public class Game implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long gameId;
     private String name;
     private String description;
@@ -12,6 +22,7 @@ public class Game implements Serializable {
     private String developer;
     private String publisher;
     private Date release;
+    @Embedded
     private MinimumRequirements minimumRequirements;
     private Double discount;
     

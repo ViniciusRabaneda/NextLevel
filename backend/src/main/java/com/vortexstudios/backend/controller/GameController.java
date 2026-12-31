@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.vortexstudios.backend.model.Game;
-import com.vortexstudios.backend.model.MinimumRequirements;
+import com.vortexstudios.backend.entities.Game;
+import com.vortexstudios.backend.entities.MinimumRequirements;
 
 @RestController
 @RequestMapping(value = "/games")

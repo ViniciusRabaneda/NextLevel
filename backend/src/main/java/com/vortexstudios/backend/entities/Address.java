@@ -1,4 +1,4 @@
-package com.vortexstudios.backend.model;
+package com.vortexstudios.backend.entities;
 
 public class Address {
 
