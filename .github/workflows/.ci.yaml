@@ -1,0 +1,29 @@
+name: Backend CI
+
+on:
+  pull_request: # Evento gatilho
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4 # baixa o codigo e as dependências dentro da vm
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build and Test
+        working-directory: backend
+        run: mvn -B clean verify # o verify serve para dizer se passou ou falhou
