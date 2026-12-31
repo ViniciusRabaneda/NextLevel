@@ -1,39 +1,52 @@
 package com.vortexstudios.backend.entities;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "tb_user")
 public class User {
-    private Long UserId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long userId;
     private String name;
     private String gender;
     private String email;
     private Date createdAt;
     private Date editedAt;
-    private Integer cellphone;
-    private Address adress;
+    private String cellphone;
+    @OneToMany(mappedBy = "user")
+    private List<Address> addresses = new ArrayList<>();
 
-    public User(){
+    public User() {
 
     }
 
-    public User(Long userId, String name, String gender, String email, Date createdAt, Date editedAt, Integer cellphone,
-            Address adress) {
-        UserId = userId;
+    public User(Long userId, String name, String gender, String email, Date createdAt, Date editedAt,
+            String cellphone) {
+        this.userId = userId;
         this.name = name;
         this.gender = gender;
         this.email = email;
         this.createdAt = createdAt;
         this.editedAt = editedAt;
         this.cellphone = cellphone;
-        this.adress = adress;
     }
 
     public Long getUserId() {
-        return UserId;
+        return userId;
     }
 
     public void setUserId(Long userId) {
-        UserId = userId;
+        this.userId = userId;
     }
 
     public String getName() {
@@ -76,27 +89,32 @@ public class User {
         this.editedAt = editedAt;
     }
 
-    public Integer getCellphone() {
+    public String getCellphone() {
         return cellphone;
     }
 
-    public void setCellphone(Integer cellphone) {
+    public void setCellphone(String cellphone) {
         this.cellphone = cellphone;
     }
 
-    public Address getAdress() {
-        return adress;
+    public List<Address> getAddresses() {
+        return addresses;
     }
 
-    public void setAdress(Address adress) {
-        this.adress = adress;
+    public void setAddresses(List<Address> addresses) {
+        this.addresses = addresses;
+    }
+
+    public void addAddress(Address address) {
+        addresses.add(address);
+        address.setUser(this);
     }
 
     @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;
-        result = prime * result + ((UserId == null) ? 0 : UserId.hashCode());
+        result = prime * result + ((userId == null) ? 0 : userId.hashCode());
         return result;
     }
 
@@ -109,14 +127,12 @@ public class User {
         if (getClass() != obj.getClass())
             return false;
         User other = (User) obj;
-        if (UserId == null) {
-            if (other.UserId != null)
+        if (userId == null) {
+            if (other.userId != null)
                 return false;
-        } else if (!UserId.equals(other.UserId))
+        } else if (!userId.equals(other.userId))
             return false;
         return true;
     }
-    
-    
 
 }

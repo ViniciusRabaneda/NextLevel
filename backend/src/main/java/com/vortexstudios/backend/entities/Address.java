@@ -1,7 +1,19 @@
 package com.vortexstudios.backend.entities;
 
-public class Address {
+import jakarta.persistence.Id;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "tb_address")
+public class Address {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long addressId;
     private String street;
     private Integer number;
@@ -9,12 +21,22 @@ public class Address {
     private String city;
     private String state;
     private String postalcode;
-    private String Country;
+    private String country;
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
-    public Address(){
-
+    public User getUser() {
+        return user;
     }
-    
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Address() {
+    }
+
     public Address(Long addressId, String street, Integer number, String complement, String city, String state,
             String postalcode, String country) {
         this.addressId = addressId;
@@ -24,7 +46,7 @@ public class Address {
         this.city = city;
         this.state = state;
         this.postalcode = postalcode;
-        Country = country;
+        this.country = country;
     }
 
     public Long getAddressId() {
@@ -84,11 +106,11 @@ public class Address {
     }
 
     public String getCountry() {
-        return Country;
+        return country;
     }
 
     public void setCountry(String country) {
-        Country = country;
+        this.country = country;
     }
 
     @Override
@@ -115,9 +137,5 @@ public class Address {
             return false;
         return true;
     }
-    
-    
-    
-    
 
 }

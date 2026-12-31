@@ -1,44 +1,44 @@
 package com.vortexstudios.backend.controller;
 
-import java.util.Date;
+import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.vortexstudios.backend.entities.Game;
-import com.vortexstudios.backend.entities.MinimumRequirements;
+import com.vortexstudios.backend.services.GameService;
 
 @RestController
 @RequestMapping(value = "/games")
 public class GameController {
 
+    private final GameService gameService;
+
+    public GameController(GameService gameService) {
+        this.gameService = gameService;
+    }
+
     @GetMapping
-    public ResponseEntity<Game> findAll() {
+    public ResponseEntity<List<Game>> findAll() {
+        List<Game> games = gameService.findAll();
+        return ResponseEntity.ok().body(games);
+    }
 
-        MinimumRequirements requirements = new MinimumRequirements(
-                "Windows 10 64-bit",
-                "Intel Core i7-6700 or AMD Ryzen 5 1600",
-                "12 GB RAM",
-                "NVIDIA GeForce GTX 1060 6GB or AMD Radeon RX 580 8GB",
-                "DirectX 12",
-                "70 GB SSD",
-                "SSD required. Performance may vary depending on system configuration.");
-
-        Game game = new Game(
-                1L,
-                "Cyberpunk 2077",
-                "An open-world RPG set in Night City, a futuristic metropolis dominated by technology and megacorporations.",
-                199.90,
-                "English",
-                "CD Projekt Red",
-                "CD Projekt",
-                new Date(2020 - 1900, 11, 10),
-                requirements,
-                25.0);
-
+    @GetMapping(value="/{id}")
+    public ResponseEntity<Optional<Game>> findById(@PathVariable Long id){
+        Optional<Game> game = gameService.findById(id);   
         return ResponseEntity.ok().body(game);
     }
 
+    @PostMapping
+    public ResponseEntity<Game> insert(@RequestBody Game game){ 
+        game = gameService.save(game);
+        return ResponseEntity.ok().body(game);
+    }
 }
